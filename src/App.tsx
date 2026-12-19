@@ -152,45 +152,49 @@ export default function App() {
         ['--hud-zoom' as string]: String(app.zoom),
       }}
     >
-      {app.emergencyStop ? <div className="stop-banner">FAIL-CLOSED EMERGENCY STOP · movement frozen · outgoing actions blocked</div> : null}
-      <section className="action-feed" aria-label="Action Event Feed">
-        <strong>Action Event Feed</strong>
-        <span>{app.actionBanner}</span>
-        <ol>
-          {app.actionEvents.slice(0, 4).map((event) => (
-            <li key={`${event.at}-${event.press}-${event.action}`}>{event.press} · {event.action} · {event.detail}</li>
-          ))}
-        </ol>
-      </section>
-      <TopBar app={app} />
-      <p className="thesis">
-        Honest thesis: Telepathy does not read thoughts. It fuses available signals into one low-friction HUD and stays
-        BCI-ready for OpenBCI / LSL hardware.
-      </p>
-      <HomeSetupSlider app={app} />
-      <div className="pass2-strip">
-        <CalibrationCard app={app} />
-        <OsContextPanel app={app} />
-        <OllamaPanel app={app} />
-        <ProofBenchmark app={app} />
+      <div className="shell-scroll">
+        {app.emergencyStop ? <div className="stop-banner">FAIL-CLOSED EMERGENCY STOP · movement frozen · outgoing actions blocked</div> : null}
+        <TopBar app={app} />
+        <section className="action-feed" aria-label="Action Event Feed">
+          <div className="action-feed-head">
+            <strong>Action Event Feed</strong>
+            <span className="action-feed-status">{app.actionBanner}</span>
+          </div>
+          <ol>
+            {app.actionEvents.slice(0, 4).map((event) => (
+              <li key={`${event.at}-${event.press}-${event.action}`}>{event.press} · {event.action} · {event.detail}</li>
+            ))}
+          </ol>
+        </section>
+        <p className="thesis">
+          Honest thesis: Telepathy does not read thoughts. It fuses available signals into one low-friction HUD and stays
+          BCI-ready for OpenBCI / LSL hardware.
+        </p>
+        <HomeSetupSlider app={app} />
+        <div className="pass2-strip">
+          <CalibrationCard app={app} />
+          <OsContextPanel app={app} />
+          <OllamaPanel app={app} />
+          <ProofBenchmark app={app} />
+        </div>
+        <main className="layout">
+          <div className="col">
+            <SensorFusionPanel app={app} />
+            <CameraStage app={app} />
+            <BciPanel app={app} />
+            <BciOnboarding app={app} />
+          </div>
+          <div className="col">
+            <IntentHud app={app} />
+            <OrganismLoop app={app} />
+            <PluginBusInspector app={app} />
+          </div>
+          <div className="col">
+            <FeynmanInspector app={app} />
+            <FailClosedRail app={app} />
+          </div>
+        </main>
       </div>
-      <main className="layout">
-        <div className="col">
-          <SensorFusionPanel app={app} />
-          <CameraStage app={app} />
-          <BciPanel app={app} />
-          <BciOnboarding app={app} />
-        </div>
-        <div className="col">
-          <IntentHud app={app} />
-          <OrganismLoop app={app} />
-          <PluginBusInspector app={app} />
-        </div>
-        <div className="col">
-          <FeynmanInspector app={app} />
-          <FailClosedRail app={app} />
-        </div>
-      </main>
       <TelemetryFeed app={app} />
       <PitchOverlay app={app} />
       <CalibrationWizard app={app} />
