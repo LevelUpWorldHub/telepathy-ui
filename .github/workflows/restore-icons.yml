@@ -1,0 +1,29 @@
+name: Restore app icons
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "release-assets/**"
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode and restore binary icon assets
+        run: |
+          set -euo pipefail
+          cat release-assets/telepathy-icons.tar.gz.b64.part-* | base64 -d > /tmp/icons.tar.gz
+          echo "81560f55b133bcc227c550442802d9d6d606f050712c2a916f6d3cf2da51f868  /tmp/icons.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/icons.tar.gz
+          git add -A src-tauri/icons
+          if git diff --cached --quiet; then echo "icons already restored"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Restore binary Tauri app icons from release-assets bundle"
+          git push origin HEAD:main
